@@ -1,297 +1,305 @@
-mizan-whatsapp-cards-ready.html
-100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>بطاقات واتساب الجاهزة للإرسال — مؤسسة ميزان الإمداد</title>
-<style>
-  :root {
-    --navy: #1B365D;
-    --blue: #2C5282;
-    --wa: #075E54;
-    --bg: #F7FAFC;
-    --card: #FFFFFF;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --muted: #475569;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  header {
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: #fff;
-    padding: 20px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  header h1 { margin: 0; font-size: 20px; }
-  header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
-  .controls {
-    max-width: 1280px;
-    margin: 18px auto;
-    padding: 0 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  input, select, button, textarea {
-    font-family: inherit;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    font-size: 14px;
-  }
-  input, select { background: #fff; min-width: 200px; }
-  button {
-    cursor: pointer;
-    font-weight: 700;
-    border: none;
-    transition: transform .08s ease, opacity .15s ease;
-  }
-  button:active { transform: scale(0.98); }
-  .btn-wa { background: var(--wa); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; }
-  .btn-navy { background: var(--navy); color: #fff; }
-  .btn-light { background: #E2E8F0; color: var(--text); }
-  .grid {
-    max-width: 1280px;
-    margin: 0 auto 40px;
-    padding: 0 16px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(27,54,93,0.06);
-    display: flex;
-    flex-direction: column;
-  }
-  .card-banner {
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: #fff;
-    padding: 16px;
-    position: relative;
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.16);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-  .card-banner h3 { margin: 0 0 4px; font-size: 17px; }
-  .card-banner .meta { font-size: 12px; opacity: 0.9; }
-  .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .cover-box {
-    background: #F1F5F9;
-    border: 1px dashed #CBD5E1;
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  textarea {
-    width: 100%;
-    min-height: 108px;
-    resize: vertical;
-    background: #F8FAFC;
-    line-height: 1.6;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-  }
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    background: var(--navy);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 10px;
-    font-size: 13px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease;
-    z-index: 999;
-  }
-  .toast.show { opacity: 1; }
-  @media print {
-    .controls, .actions, .toast { display: none !important; }
-    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقات واتساب الجاهزة للإرسال — مؤسسة ميزان الإمداد للوساطة التجارية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --blue: #2C5282;
+      --wa: #075E54;
+      --wa-hover: #064E46;
+      --bg: #F7FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-soft { background: #EEF2F7; color: var(--navy); }
+
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      background: #fff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    input, select, textarea {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="text"] { min-width: 240px; flex: 1; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .num { font-size: 24px; font-weight: 800; color: var(--navy); }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .company { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .badge {
+      background: #E6F4F1;
+      color: var(--wa);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    textarea { width: 100%; min-height: 110px; resize: vertical; line-height: 1.6; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+    @media print {
+      .header-actions, .toolbar, .card-actions { display: none !important; }
+      body { background: #fff; }
+      .card { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>بطاقات واتساب الجاهزة للإرسال — مؤسسة ميزان الإمداد للوساطة التجارية</h1>
-    <p>كل بطاقة مخصصة حسب نشاط الشركة مع الغلاف التعريفي المطابق، ورابط إرسال مباشر، وتعديل فوري قبل الإرسال</p>
+  <header>
+    <div>
+      <h1>بطاقات واتساب الجاهزة للإرسال — مؤسسة ميزان الإمداد للوساطة التجارية</h1>
+      <p>كل بطاقة مخصصة حسب نشاط الشركة مع الغلاف التعريفي المطابق، ورابط إرسال مباشر، وتعديل فوري قبل الإرسال</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-light" onclick="window.print()">طباعة / حفظ PDF</button>
+      <button class="btn-light" onclick="exportCSV()">تصدير CSV</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="num" id="totalCount">0</div><div class="lbl">إجمالي البطاقات</div></div>
+      <div class="stat"><div class="num" id="sectorCount">0</div><div class="lbl">عدد القطاعات</div></div>
+      <div class="stat"><div class="num" id="filteredCount">0</div><div class="lbl">النتائج الظاهرة</div></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحث باسم الشركة أو المدينة" oninput="renderCards()" />
+      <select id="sectorSelect" onchange="renderCards()">
+        <option value="">كل الأنشطة والقطاعات</option>
+      </select>
+      <button class="btn-navy" onclick="resetMessages()">استعادة النصوص الأصلية</button>
+    </div>
+
+    <div id="cardsGrid" class="grid"></div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button class="btn-light" onclick="window.print()">طباعة / حفظ PDF</button>
-    <button class="btn-light" onclick="exportCSV()">تصدير CSV</button>
-  </div>
-</header>
 
-<div class="controls">
-  <input id="searchInput" type="search" placeholder="ابحث باسم الشركة أو المدينة أو الجوال..." oninput="render()" />
-  <select id="sectorFilter" onchange="render()">
-    <option value="all">كل الأنشطة والقطاعات</option>
-  </select>
-  <button class="btn-navy" onclick="resetEdits()">استعادة النصوص الأصلية</button>
-  <span id="countLabel" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
-</div>
+  <script>
+    const STORAGE_KEY = "mizan_whatsapp_cards_v1";
+    const defaultCards = [
+      {
+        id: 1,
+        company: "شركة الأفق للمقاولات",
+        city: "الرياض",
+        sector: "المقاولات والإنشاءات",
+        phone: "966500000001",
+        message: "السلام عليكم ورحمة الله وبركاته،\nمعكم مؤسسة ميزان الإمداد للوساطة التجارية. نشارككم ملف التعريف بخدمات التوريد والوساطة الملائمة لمشاريع المقاولات في الرياض، ويسعدنا التنسيق معكم."
+      },
+      {
+        id: 2,
+        company: "مجموعة الرعاية الطبية",
+        city: "جدة",
+        sector: "القطاع الطبي",
+        phone: "966500000002",
+        message: "السلام عليكم ورحمة الله وبركاته،\nتتواصل معكم مؤسسة ميزان الإمداد للوساطة التجارية لتقديم عرض تعريفي بالحلول التجارية والتوريد المخصصة للقطاع الطبي في جدة."
+      },
+      {
+        id: 3,
+        company: "مصنع النخبة للأغذية",
+        city: "الدمام",
+        sector: "الأغذية والإمداد",
+        phone: "966500000003",
+        message: "السلام عليكم ورحمة الله وبركاته،\nنحن في مؤسسة ميزان الإمداد للوساطة التجارية نرحب بالتعاون معكم في سلاسل الإمداد والتوريد لقطاع الأغذية في المنطقة الشرقية."
+      }
+    ];
 
-<div id="cardsGrid" class="grid"></div>
-<div id="toast" class="toast">تم النسخ</div>
+    let cards = loadCards();
 
-<script>
-const STORAGE_KEY = "mizan_wa_cards_v1";
-const INITIAL_DATA = [{"id": 1, "sector_key": "trade", "sector_raw": "القطاع", "sector_label": "الاستيراد والتجارة العامة", "badge": "NCNDA / IMFPA", "cover_title": "الشحن والتخليص والربط التجاري B2B", "cover_color": "#1B365D", "cover_tag": "image_generation_content/1388515313266779551", "name": "اسم الشركة / المؤسسة", "city": "المدينة", "phone": "رقم الجوال", "wa_digits": "", "message": "السلام عليكم أستاذ اسم الشركة / المؤسسة، نُقدّم ربطاً تجارياً مباشراً بمصانع مصر المعتمدة في المدينة مع عقود موثقة ودعم التخليص الجمركي والشحن.", "status": "جاهز للإرسال"}, {"id": 2, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "ثمار الواحة للاستيراد", "city": "السعودية", "phone": "+966555350629", "wa_digits": "966555350629", "message": "السلام عليكم أستاذ ثمار الواحة للاستيراد، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 3, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة شريان الجزيرة", "city": "جدة", "phone": "0596666652", "wa_digits": "966596666652", "message": "السلام عليكم أستاذ شركة شريان الجزيرة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 4, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "أثمار العلا لتجارة الخضار والفواكه", "city": "جدة", "phone": "0567333555", "wa_digits": "966567333555", "message": "السلام عليكم أستاذ أثمار العلا لتجارة الخضار والفواكه، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 5, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "مؤسسة السالمي لتوزيع الخضار والفواكه", "city": "جدة", "phone": "0568618686", "wa_digits": "966568618686", "message": "السلام عليكم أستاذ مؤسسة السالمي لتوزيع الخضار والفواكه، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 6, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة الزاهر الوطنية التجارية", "city": "جدة", "phone": "0509509409 / 0122312225", "wa_digits": "05095094090122312225", "message": "السلام عليكم أستاذ شركة الزاهر الوطنية التجارية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 7, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة الأغذية المتميزة التجارية", "city": "جدة", "phone": "0553662490", "wa_digits": "966553662490", "message": "السلام عليكم أستاذ شركة الأغذية المتميزة التجارية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 8, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة الجودة المعتمدة للتجارة", "city": "جدة", "phone": "0501100082", "wa_digits": "966501100082", "message": "السلام عليكم أستاذ شركة الجودة المعتمدة للتجارة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 9, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة الوابل الصيب المحدودة", "city": "جدة", "phone": "0562945995", "wa_digits": "966562945995", "message": "السلام عليكم أستاذ شركة الوابل الصيب المحدودة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 10, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "الأطعمة المعاصرة", "city": "جدة", "phone": "0563345140", "wa_digits": "966563345140", "message": "السلام عليكم أستاذ الأطعمة المعاصرة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 11, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة رواد التسويق", "city": "جدة", "phone": "0546113504 / 0126700505", "wa_digits": "05461135040126700505", "message": "السلام عليكم أستاذ شركة رواد التسويق، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 12, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "مؤسسة نقاء المحيط", "city": "جدة", "phone": "0565676555", "wa_digits": "966565676555", "message": "السلام عليكم أستاذ مؤسسة نقاء المحيط، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 13, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة النخلة الدولية المحدودة", "city": "جدة", "phone": "0555634845", "wa_digits": "966555634845", "message": "السلام عليكم أستاذ شركة النخلة الدولية المحدودة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 14, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة جلب العالمية", "city": "جدة", "phone": "0598038003", "wa_digits": "966598038003", "message": "السلام عليكم أستاذ شركة جلب العالمية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 15, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "أسواق عطارة المهات المركزية", "city": "الرياض", "phone": "0532599641", "wa_digits": "966532599641", "message": "السلام عليكم أستاذ أسواق عطارة المهات المركزية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 16, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة الخليج الوسطى", "city": "الرياض", "phone": "0539392506", "wa_digits": "966539392506", "message": "السلام عليكم أستاذ شركة الخليج الوسطى، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 17, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة سنابل الأرز للتجارة", "city": "الرياض", "phone": "0556557373", "wa_digits": "966556557373", "message": "السلام عليكم أستاذ شركة سنابل الأرز للتجارة، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 18, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "مؤسسة غيمة الغذاء", "city": "الرياض", "phone": "0580171469", "wa_digits": "966580171469", "message": "السلام عليكم أستاذ مؤسسة غيمة الغذاء، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 19, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "شركة بولكس العالمية", "city": "الرياض", "phone": "0555854167", "wa_digits": "966555854167", "message": "السلام عليكم أستاذ شركة بولكس العالمية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 20, "sector_key": "food", "sector_raw": "المواد الغذائية", "sector_label": "المواد الغذائية والزراعية", "badge": "SFDA / منشأ عربي", "cover_title": "توريد الأغذية والمنتجات الزراعية من مصر", "cover_color": "#075E54", "cover_tag": "image_generation_content/17392030927457879332", "name": "مؤسسة ورقة عشبة التجارية", "city": "الرياض", "phone": "0565522224", "wa_digits": "966565522224", "message": "السلام عليكم أستاذ مؤسسة ورقة عشبة التجارية، معك مؤسسة ميزان الإمداد للوساطة التجارية؛ نربطكم بمصانع ومحطات تصدير معتمدة في مصر للخضار والفاكهة والمجمدات مع مراجعة SFDA وشهادة المنشأ ودفع بنكي آمن (LC أو 30%/70%).", "status": "جاهز للإرسال"}, {"id": 21, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "شركة الأسطورة المصرية للرخام", "city": "جدة", "phone": "0509191144", "wa_digits": "966509191144", "message": "السلام عليكم أستاذ شركة الأسطورة المصرية للرخام، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 22, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "شركة تالة لمواد البناء (رخام وجرانيت)", "city": "جدة", "phone": "+966555533100", "wa_digits": "966555533100", "message": "السلام عليكم أستاذ شركة تالة لمواد البناء (رخام وجرانيت)، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 23, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "شركة أجواد المستقبل للرخام والحجر", "city": "جدة", "phone": "0506313105", "wa_digits": "966506313105", "message": "السلام عليكم أستاذ شركة أجواد المستقبل للرخام والحجر، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 24, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "شركة آفاق الجبال للسيراميك", "city": "جدة", "phone": "0564233514", "wa_digits": "966564233514", "message": "السلام عليكم أستاذ شركة آفاق الجبال للسيراميك، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 25, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "أكما ستون (Akma Stone)", "city": "جدة", "phone": "0554875144", "wa_digits": "966554875144", "message": "السلام عليكم أستاذ أكما ستون (Akma Stone)، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 26, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "بيت المستقبل للرخام والسيراميك", "city": "جدة", "phone": "0553311827", "wa_digits": "966553311827", "message": "السلام عليكم أستاذ بيت المستقبل للرخام والسيراميك، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 27, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "ألوان العمران للرخام والسيراميك", "city": "جدة", "phone": "0507019223", "wa_digits": "966507019223", "message": "السلام عليكم أستاذ ألوان العمران للرخام والسيراميك، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 28, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "شركة الرضا المتميزة التجارية", "city": "جدة", "phone": "0555506160", "wa_digits": "966555506160", "message": "السلام عليكم أستاذ شركة الرضا المتميزة التجارية، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 29, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "معرض دوشي للرخام والسيراميك", "city": "جدة", "phone": "0558542367", "wa_digits": "966558542367", "message": "السلام عليكم أستاذ معرض دوشي للرخام والسيراميك، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 30, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "دار الجرانيت السعودي", "city": "الرياض", "phone": "+966505533981", "wa_digits": "966505533981", "message": "السلام عليكم أستاذ دار الجرانيت السعودي، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 31, "sector_key": "marble", "sector_raw": "الرخام ومواد البناء", "sector_label": "الرخام والجرانيت ومواد البناء", "badge": "شق الثعبان / SABER", "cover_title": "الرخام والجرانيت ومواد البناء من مصر", "cover_color": "#1B365D", "cover_tag": "image_generation_content/13837032164436425425", "name": "أنفال التميز للمواد الصحية", "city": "الرياض", "phone": "0501292233", "wa_digits": "966501292233", "message": "السلام عليكم أستاذ أنفال التميز للمواد الصحية، نوفر توريد مباشر من مصانع شق الثعبان والجرانيت والسيراميك بأسعار المصنع مع فحص السماكة والتغليف الخشبي قبل التحميل ودفع بنكي آمن مقابل بوليصة الشحن.", "status": "جاهز للإرسال"}, {"id": 32, "sector_key": "apparel", "sector_raw": "الملابس والأقمشة", "sector_label": "الملابس القطنية واليونيفورم", "badge": "قطن مصري / SABER", "cover_title": "الملابس القطنية واليونيفورم من مصر", "cover_color": "#2C5282", "cover_tag": "image_generation_content/821899349631845521", "name": "إيه وان زون لليونيفورم (A1 Zone)", "city": "جدة", "phone": "0559969479", "wa_digits": "966559969479", "message": "السلام عليكم أستاذ إيه وان زون لليونيفورم (A1 Zone)، نُقدّم توريداً مباشراً من مصانع الغزل والنسيج واليونيفورم في مصر للمستوردين في جدة مع مطابقة SABER والإعفاء الجمركي.", "status": "جاهز للإرسال"}, {"id": 33, "sector_key": "apparel", "sector_raw": "الملابس والأقمشة", "sector_label": "الملابس القطنية واليونيفورم", "badge": "قطن مصري / SABER", "cover_title": "الملابس القطنية واليونيفورم من مصر", "cover_color": "#2C5282", "cover_tag": "image_generation_content/821899349631845521", "name": "شركة النجوم لملابس الأطفال بالجملة", "city": "الرياض", "phone": "0504658128", "wa_digits": "966504658128", "message": "السلام عليكم أستاذ شركة النجوم لملابس الأطفال بالجملة، نُقدّم توريداً مباشراً من مصانع الغزل والنسيج واليونيفورم في مصر للمستوردين في الرياض مع مطابقة SABER والإعفاء الجمركي.", "status": "جاهز للإرسال"}, {"id": 34, "sector_key": "apparel", "sector_raw": "الملابس والأقمشة", "sector_label": "الملابس القطنية واليونيفورم", "badge": "قطن مصري / SABER", "cover_title": "الملابس القطنية واليونيفورم من مصر", "cover_color": "#2C5282", "cover_tag": "image_generation_content/821899349631845521", "name": "لامع للأواني والأدوات المنزلية", "city": "الرياض", "phone": "0552864455", "wa_digits": "966552864455", "message": "السلام عليكم أستاذ لامع للأواني والأدوات المنزلية، نُقدّم توريداً مباشراً من مصانع الغزل والنسيج واليونيفورم في مصر للمستوردين في الرياض مع مطابقة SABER والإعفاء الجمركي.", "status": "جاهز للإرسال"}, {"id": 35, "sector_key": "trade", "sector_raw": "الاستيراد العام", "sector_label": "الاستيراد والتجارة العامة", "badge": "NCNDA / IMFPA", "cover_title": "الشحن والتخليص والربط التجاري B2B", "cover_color": "#1B365D", "cover_tag": "image_generation_content/1388515313266779551", "name": "شركة الجابر للاستيراد والتصدير", "city": "جدة", "phone": "+966570505056", "wa_digits": "966570505056", "message": "السلام عليكم أستاذ شركة الجابر للاستيراد والتصدير، نُقدّم ربطاً تجارياً مباشراً بمصانع مصر المعتمدة في جدة مع عقود موثقة ودعم التخليص الجمركي والشحن.", "status": "جاهز للإرسال"}, {"id": 36, "sector_key": "trade", "sector_raw": "الاستيراد العام", "sector_label": "الاستيراد والتجارة العامة", "badge": "NCNDA / IMFPA", "cover_title": "الشحن والتخليص والربط التجاري B2B", "cover_color": "#1B365D", "cover_tag": "image_generation_content/1388515313266779551", "name": "شركة بدر الدولي للشحن والاستيراد", "city": "الرياض", "phone": "0552201030", "wa_digits": "966552201030", "message": "السلام عليكم أستاذ شركة بدر الدولي للشحن والاستيراد، نُقدّم ربطاً تجارياً مباشراً بمصانع مصر المعتمدة في الرياض مع عقود موثقة ودعم التخليص الجمركي والشحن.", "status": "جاهز للإرسال"}];
-let data = loadData();
+    function loadCards() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return defaultCards.map(c => ({ ...c }));
+    }
 
-function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch (e) {}
-  return JSON.parse(JSON.stringify(INITIAL_DATA));
-}
+    function saveCards() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); } catch (_) {}
+    }
 
-function saveData() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
-}
+    function populateSectors() {
+      const select = document.getElementById("sectorSelect");
+      const current = select.value;
+      const sectors = [...new Set(cards.map(c => c.sector))];
+      select.innerHTML = '<option value="">كل الأنشطة والقطاعات</option>' +
+        sectors.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join("");
+      select.value = current;
+    }
 
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
-}
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sector = document.getElementById("sectorSelect").value;
+      const filtered = cards.filter(c => {
+        const matchesText = !q ||
+          c.company.toLowerCase().includes(q) ||
+          c.city.toLowerCase().includes(q) ||
+          c.sector.toLowerCase().includes(q);
+        const matchesSector = !sector || c.sector === sector;
+        return matchesText && matchesSector;
+      });
 
-function populateFilters() {
-  const sel = document.getElementById("sectorFilter");
-  const seen = new Map();
-  data.forEach(d => seen.set(d.sector_key, d.sector_label));
-  seen.forEach((label, key) => {
-    const opt = document.createElement("option");
-    opt.value = key;
-    opt.textContent = label;
-    sel.appendChild(opt);
-  });
-}
+      document.getElementById("totalCount").textContent = cards.length;
+      document.getElementById("sectorCount").textContent = new Set(cards.map(c => c.sector)).size;
+      document.getElementById("filteredCount").textContent = filtered.length;
 
-function buildWaLink(item) {
-  const text = encodeURIComponent(item.message + "\n\nالغلاف التعريفي: " + item.cover_title);
-  return item.wa_digits ? `https://wa.me/${item.wa_digits}?text=${text}` : `https://web.whatsapp.com/send?text=${text}`;
-}
+      const grid = document.getElementById("cardsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">لا توجد بطاقات مطابقة للبحث الحالي.</div>';
+        return;
+      }
 
-function render() {
-  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-  const sec = document.getElementById("sectorFilter").value;
-  const grid = document.getElementById("cardsGrid");
-  const filtered = data.filter(d => {
-    const matchSec = sec === "all" || d.sector_key === sec;
-    const matchQ = !q || [d.name, d.city, d.phone, d.sector_label, d.sector_raw].some(v => (v || "").toLowerCase().includes(q));
-    return matchSec && matchQ;
-  });
+      grid.innerHTML = filtered.map(c => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h2 class="company">${escapeHtml(c.company)}</h2>
+              <div class="meta">${escapeHtml(c.city)} • ${escapeHtml(c.phone)}</div>
+            </div>
+            <span class="badge">${escapeHtml(c.sector)}</span>
+          </div>
+          <textarea oninput="updateMessage(${c.id}, this.value)">${escapeHtml(c.message)}</textarea>
+          <div class="card-actions">
+            <button class="btn-wa" onclick="sendWhatsApp(${c.id})">إرسال واتساب</button>
+            <button class="btn-soft" onclick="copyMessage(${c.id})">نسخ النص</button>
+          </div>
+        </article>
+      `).join("");
+    }
 
-  document.getElementById("countLabel").textContent = `عدد البطاقات المعروضة: ${filtered.length} من ${data.length}`;
-  grid.innerHTML = "";
+    function updateMessage(id, val) {
+      const item = cards.find(c => c.id === id);
+      if (item) {
+        item.message = val;
+        saveCards();
+      }
+    }
 
-  filtered.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-banner" style="background: linear-gradient(135deg, var(--navy), ${item.cover_color});">
-        <span class="badge">${item.sector_label} • ${item.badge}</span>
-        <h3>${escapeHtml(item.name)}</h3>
-        <div class="meta">المدينة: ${escapeHtml(item.city)} | الجوال: ${escapeHtml(item.phone || "غير متوفر")}</div>
-      </div>
-      <div class="card-body">
-        <div class="cover-box">
-          <span><strong>الغلاف:</strong> ${escapeHtml(item.cover_title)}</span>
-          <button class="btn-light" style="padding:5px 9px;font-size:11px;" onclick="copyText('${escapeJs(item.cover_title + ' — ' + item.cover_tag)}', 'تم نسخ مرجع الغلاف')">نسخ مرجع الغلاف</button>
-        </div>
-        <textarea oninput="updateMsg(${item.id}, this.value)">${escapeHtml(item.message)}</textarea>
-        <div class="actions">
-          <button class="btn-navy" style="padding:9px 12px;font-size:13px;" onclick="copyCard(${item.id})">نسخ الرسالة</button>
-          <a class="btn-wa" target="_blank" rel="noopener" href="${buildWaLink(item)}">إرسال واتساب</a>
-        </div>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
+    function sendWhatsApp(id) {
+      const item = cards.find(c => c.id === id);
+      if (!item) return;
+      const phone = (item.phone || "").replace(/\D/g, "");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(item.message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
 
-function updateMsg(id, val) {
-  const item = data.find(d => d.id === id);
-  if (item) { item.message = val; saveData(); }
-}
+    function copyMessage(id) {
+      const item = cards.find(c => c.id === id);
+      if (!item) return;
+      navigator.clipboard?.writeText(item.message);
+    }
 
-function copyText(txt, toastMsg) {
-  navigator.clipboard.writeText(txt).then(() => showToast(toastMsg || "تم النسخ"));
-}
+    function resetMessages() {
+      localStorage.removeItem(STORAGE_KEY);
+      cards = defaultCards.map(c => ({ ...c }));
+      renderCards();
+    }
 
-function copyCard(id) {
-  const item = data.find(d => d.id === id);
-  if (!item) return;
-  const full = `${item.message}\n\n[الغلاف التعريفي: ${item.cover_title}]`;
-  copyText(full, `تم نسخ بطاقة ${item.name}`);
-}
+    function exportCSV() {
+      const rows = [["الشركة", "المدينة", "القطاع", "الجوال", "الرسالة"]];
+      cards.forEach(c => rows.push([c.company, c.city, c.sector, c.phone, c.message]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mizan-whatsapp-cards.csv";
+      a.click();
+    }
 
-function resetEdits() {
-  localStorage.removeItem(STORAGE_KEY);
-  data = JSON.parse(JSON.stringify(INITIAL_DATA));
-  render();
-  showToast("تمت استعادة النصوص الأصلية");
-}
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
 
-function exportCSV() {
-  const headers = ["#", "الشركة", "النشاط", "المدينة", "الجوال", "الغلاف التعريفي", "رسالة الواتساب"];
-  const rows = data.map(d => [d.id, d.name, d.sector_label, d.city, d.phone, d.cover_title, d.message]);
-  const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "بطاقات_واتساب_ميزان_الإمداد.csv";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function escapeHtml(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-}
-function escapeJs(s) {
-  return String(s || "").replace(/\/g, "\\").replace(/'/g, "\'");
-}
-
-populateFilters();
-render();
-</script>
+    populateSectors();
+    renderCards();
+  </script>
 </body>
 </html>
-جارٍ عرض mizan-whatsapp-cards-ready.html.
