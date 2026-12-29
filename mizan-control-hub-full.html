@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم الرئيسية — مؤسسة ميزان الإمداد للوساطة التجارية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B365D; --blue: #2C5282; --wa: #075E54;
+    --bg: #F7FAFC; --border: #E2E8F0; --text: #0F172A; --muted: #64748B;
+  }
+  * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff; padding: 18px 28px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  header p { margin: 2px 0 0; font-size: 12px; opacity: .9; }
+  .badge { background: var(--wa); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 78px); }
+  aside { background: #fff; border-left: 1px solid var(--border); padding: 16px; }
+  .nav-btn {
+    width: 100%; text-align: right; border: 0; background: transparent;
+    padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    color: var(--text); cursor: pointer; margin-bottom: 6px;
+  }
+  .nav-btn.active, .nav-btn:hover { background: #EEF2F7; color: var(--navy); }
+  main { padding: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .stat .num { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .stat .lbl { font-size: 12px; color: var(--muted); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+  input, select, textarea { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13px; background: #fff; color: var(--text); }
+  input[type="text"] { min-width: 220px; }
+  button { border: 0; border-radius: 10px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-soft { background: #EEF2F7; color: var(--navy); }
+  .btn-danger { background: #FEE2E2; color: #991B1B; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+  th { background: #F8FAFC; color: var(--navy); font-weight: 800; }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #E6F4EA; color: var(--wa); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 560px; padding: 22px; }
+  .modal label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
+  .modal input, .modal textarea { width: 100%; }
+  .grid-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .file-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; font-weight: 700; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } aside { border-left: 0; border-bottom: 1px solid var(--border); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>مؤسسة ميزان الإمداد للوساطة التجارية</h1>
+    <p>لوحة التحكم المتكاملة — إرسال واتساب، إضافة، تعديل، حذف، وإدارة الملفات الـ 13</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="badge">دفع بنكي آمن | SFDA / SABER</span>
+    <button class="btn-soft" onclick="exportJSON()">تصدير JSON</button>
+    <button class="btn-soft" onclick="resetData()">استعادة الأصل</button>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <button class="nav-btn active" onclick="showTab('wa', this)">حملة الواتساب والأغلفة</button>
+    <button class="nav-btn" onclick="showTab('suppliers', this)">الموردون المصريون</button>
+    <button class="nav-btn" onclick="showTab('deals', this)">الصفقات والعمولات</button>
+    <button class="nav-btn" onclick="showTab('posts', this)">خطة المحتوى والإعلانات</button>
+    <button class="nav-btn" onclick="showTab('files', this)">الأرشيف (13 ملفاً)</button>
+  </aside>
+  <main>
+    <div class="stats" id="statsBar"></div>
+    <div id="tab-wa"></div>
+    <div id="tab-suppliers" style="display:none"></div>
+    <div id="tab-deals" style="display:none"></div>
+    <div id="tab-posts" style="display:none"></div>
+    <div id="tab-files" style="display:none"></div>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle" style="margin:0 0 8px;color:var(--navy)"></h3>
+    <div id="modalBody"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn-soft" onclick="closeModal()">إلغاء</button>
+      <button class="btn-primary" id="modalSaveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+<script>
+const DEFAULT_DATA = {"wa_companies": [{"id": 1, "sector": "القطاع", "name": "اسم الشركة / المؤسسة", "city": "المدينة", "phone": "رقم الجوال", "status": "جاهز للإرسال", "cover": "تاريخ الإرسال", "message": "ملاحظات الرد"}, {"id": 1, "sector": "المواد الغذائية", "name": "ثمار الواحة للاستيراد", "city": "السعودية", "phone": "+966555350629", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 2, "sector": "المواد الغذائية", "name": "شركة شريان الجزيرة", "city": "جدة", "phone": "0596666652", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 3, "sector": "المواد الغذائية", "name": "أثمار العلا لتجارة الخضار والفواكه", "city": "جدة", "phone": "0567333555", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 4, "sector": "المواد الغذائية", "name": "مؤسسة السالمي لتوزيع الخضار والفواكه", "city": "جدة", "phone": "0568618686", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 5, "sector": "المواد الغذائية", "name": "شركة الزاهر الوطنية التجارية", "city": "جدة", "phone": "0509509409 / 0122312225", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 6, "sector": "المواد الغذائية", "name": "شركة الأغذية المتميزة التجارية", "city": "جدة", "phone": "0553662490", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 7, "sector": "المواد الغذائية", "name": "شركة الجودة المعتمدة للتجارة", "city": "جدة", "phone": "0501100082", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 8, "sector": "المواد الغذائية", "name": "شركة الوابل الصيب المحدودة", "city": "جدة", "phone": "0562945995", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 9, "sector": "المواد الغذائية", "name": "الأطعمة المعاصرة", "city": "جدة", "phone": "0563345140", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 10, "sector": "المواد الغذائية", "name": "شركة رواد التسويق", "city": "جدة", "phone": "0546113504 / 0126700505", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 11, "sector": "المواد الغذائية", "name": "مؤسسة نقاء المحيط", "city": "جدة", "phone": "0565676555", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 12, "sector": "المواد الغذائية", "name": "شركة النخلة الدولية المحدودة", "city": "جدة", "phone": "0555634845", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 13, "sector": "المواد الغذائية", "name": "شركة جلب العالمية", "city": "جدة", "phone": "0598038003", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 14, "sector": "المواد الغذائية", "name": "أسواق عطارة المهات المركزية", "city": "الرياض", "phone": "0532599641", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 15, "sector": "المواد الغذائية", "name": "شركة الخليج الوسطى", "city": "الرياض", "phone": "0539392506", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 16, "sector": "المواد الغذائية", "name": "شركة سنابل الأرز للتجارة", "city": "الرياض", "phone": "0556557373", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 17, "sector": "المواد الغذائية", "name": "مؤسسة غيمة الغذاء", "city": "الرياض", "phone": "0580171469", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 18, "sector": "المواد الغذائية", "name": "شركة بولكس العالمية", "city": "الرياض", "phone": "0555854167", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 19, "sector": "المواد الغذائية", "name": "مؤسسة ورقة عشبة التجارية", "city": "الرياض", "phone": "0565522224", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 20, "sector": "الرخام ومواد البناء", "name": "شركة الأسطورة المصرية للرخام", "city": "جدة", "phone": "0509191144", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 21, "sector": "الرخام ومواد البناء", "name": "شركة تالة لمواد البناء (رخام وجرانيت)", "city": "جدة", "phone": "+966555533100", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 22, "sector": "الرخام ومواد البناء", "name": "شركة أجواد المستقبل للرخام والحجر", "city": "جدة", "phone": "0506313105", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 23, "sector": "الرخام ومواد البناء", "name": "شركة آفاق الجبال للسيراميك", "city": "جدة", "phone": "0564233514", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 24, "sector": "الرخام ومواد البناء", "name": "أكما ستون (Akma Stone)", "city": "جدة", "phone": "0554875144", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 25, "sector": "الرخام ومواد البناء", "name": "بيت المستقبل للرخام والسيراميك", "city": "جدة", "phone": "0553311827", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 26, "sector": "الرخام ومواد البناء", "name": "ألوان العمران للرخام والسيراميك", "city": "جدة", "phone": "0507019223", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 27, "sector": "الرخام ومواد البناء", "name": "شركة الرضا المتميزة التجارية", "city": "جدة", "phone": "0555506160", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 28, "sector": "الرخام ومواد البناء", "name": "معرض دوشي للرخام والسيراميك", "city": "جدة", "phone": "0558542367", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 29, "sector": "الرخام ومواد البناء", "name": "دار الجرانيت السعودي", "city": "الرياض", "phone": "+966505533981", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 30, "sector": "الرخام ومواد البناء", "name": "أنفال التميز للمواد الصحية", "city": "الرياض", "phone": "0501292233", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 31, "sector": "الملابس والأقمشة", "name": "إيه وان زون لليونيفورم (A1 Zone)", "city": "جدة", "phone": "0559969479", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 32, "sector": "الملابس والأقمشة", "name": "شركة النجوم لملابس الأطفال بالجملة", "city": "الرياض", "phone": "0504658128", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 33, "sector": "الملابس والأقمشة", "name": "لامع للأواني والأدوات المنزلية", "city": "الرياض", "phone": "0552864455", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 34, "sector": "الاستيراد العام", "name": "شركة الجابر للاستيراد والتصدير", "city": "جدة", "phone": "+966570505056", "status": "جاهز للإرسال", "cover": "", "message": ""}, {"id": 35, "sector": "الاستيراد العام", "name": "شركة بدر الدولي للشحن والاستيراد", "city": "الرياض", "phone": "0552201030", "status": "جاهز للإرسال", "cover": "", "message": ""}], "deals": [], "suppliers": [{"id": 1, "sector": "المواد الغذائية والمحاصيل", "name": "شركة دالتكس الزراعية (Daltex Corp)", "city": "الجيزة / النوبارية", "products": "موالح (برتقال، يوسفي، ليمون)، بطاطس، بصل، عنب، رمان", "contact": "أ/ أحمد توفيق (مدير التصدير)", "phone": "+20233050505", "risk": "قيد التحقق"}, {"id": 2, "sector": "المواد الغذائية المجمدة IQF", "name": "شركة النيل للتصنيع الزراعي المتطور (أجا)", "city": "أجا - الدقهلية / مدينة بدر", "products": "خضار وفواكه مجمدة IQF، عصائر، مخللات", "contact": "إدارة التصدير والمبيعات", "phone": "050-6455200 / يلوبيدجز", "risk": "قيد التحقق"}, {"id": 3, "sector": "المواد الغذائية المجمدة IQF", "name": "شركة المروة لحفظ وتجميد الخضروات والفاكهة", "city": "المنطقة الصناعية - القليوبية", "products": "خضروات وفواكه مجمدة IQF", "contact": "إدارة التصدير", "phone": "عبر قائمة SFDA المعتمدة", "risk": "قيد التحقق"}, {"id": 4, "sector": "المواد الغذائية المجمدة IQF", "name": "جفرسكو جرين (Giverscoo Green)", "city": "مصر", "products": "فراولة مجمدة IQF، خرشوف، بامية، فول أخضر", "contact": "إدارة التصدير", "phone": "عبر بوابة الصادرات المصرية", "risk": "قيد التحقق"}, {"id": 5, "sector": "الرخام والجرانيت", "name": "مصنع تبارك للرخام والجرانيت (Tabarak Marble)", "city": "شق الثعبان - القاهرة", "products": "رخام جلالة، صني، سيلفيا، تريستا، جرانيت مصري (بلوكات، طاولات، ترابيع)", "contact": "أ/ شعبان رجب / إدارة التصدير", "phone": "+201022665518\n+201022664553\n+201202056767", "risk": "قيد التحقق"}, {"id": 6, "sector": "الرخام والجرانيت", "name": "شركة الديب للرخام والجرانيت (Eldeeb Marble)", "city": "شق الثعبان - البساتين - القاهرة", "products": "رخام جلالة تصدير، جرانيت نيو حلايب، درج سلالم وترابيع", "contact": "إدارة التصدير (واتساب وهاتف)", "phone": "+201118558286", "risk": "قيد التحقق"}, {"id": 7, "sector": "الملابس والمنسوجات الفندقية", "name": "ميمو تكستايل (Memo Textile)", "city": "المعادي - القاهرة / مصانع النسيج", "products": "مناشف وأرواب حمام فندقية قطن مصري 100%، أقمشة ومنسوجات منزلية", "contact": "إدارة المبيعات والتصدير", "phone": "عبر الموقع الرسمي", "risk": "قيد التحقق"}, {"id": 8, "sector": "الملابس الجاهزة", "name": "شركة تي آند سي للملابس الجاهزة (T&C Garments)", "city": "المنطقة الصناعية ب، ج - مدينة العبور", "products": "ملابس جاهزة قطنية وجينز للتصدير بالجملة", "contact": "إدارة التصدير", "phone": "عبر دليل الصناعات / العبور", "risk": "قيد التحقق"}, {"id": 9, "sector": "الأثاث الدمياطي", "name": "شارمنج فيرنتشر (Charming Furniture)", "city": "دمياط", "products": "غرف نوم، صالونات مودرن وكلاسيك، غرف سفرة وأطفال خشب زان", "contact": "إدارة التصدير والشحن للسعودية", "phone": "+201044026455", "risk": "قيد التحقق"}, {"id": 10, "sector": "الأعشاب الطبية والعطرية والتوابل", "name": "أوزوريس هيربس للاستيراد والتصدير (Osiris Herbs)", "city": "مدينة 6 أكتوبر - الجيزة", "products": "كركديه، نعناع، يانسون، كمون، روزماري، ريحان، مريمية، زعتر مجفف", "contact": "أ/ أحمد صلاح (رئيس المجلس)\nأ/ يوسف أحمد (المدير التنفيذي)", "phone": "+201002664000\n+201092933912\n+201042729399", "risk": "قيد التحقق"}, {"id": 11, "sector": "الكابلات والكهرباء", "name": "الموسى للكابلات / مصانع الكابلات المصرية", "city": "مصر الجديدة / المناطق الصناعية", "products": "كابلات كهربائية وأسلاك نحاسية وألومنيوم", "contact": "إدارة المبيعات والتصدير", "phone": "دليل الشركات المصرية", "risk": "قيد التحقق"}], "posts": [{"id": 1, "day": "الأسبوع 1 - الأحد", "platform": "لينكدإن / إكس", "pillar": "المشكلة والحل", "title": "كيف تستورد من مصر بدون مخاطرة الدفع المقدم؟", "caption": "كثير من المستوردين يترددون في الاستيراد من مصر بسبب مخاوف الجودة أو تحويل كامل المبلغ مقدماً.\nفي «ميزان الإمداد للوساطة التجارية» نربطك مباشرة بالمصانع المعتمدة مع آلية دفع بنكية آمنة (LC أو 30% مقدم / 70% مقابل بوليصة الشحن BL) وتنسيق فحص ما قبل الشحن.\nتواصل معنا عبر الواتساب لإصدار طلب عرض سعر (RFQ) لمشروعك.", "status": "لم يُنشر"}, {"id": 2, "day": "الأسبوع 1 - الثلاثاء", "platform": "إكس / لينكدإن", "pillar": "توفير التكاليف والأنظمة", "title": "الإعفاء الجمركي العربي: كيف تخفّض تكلفة استيرادك؟", "caption": "هل تعلم أن البضائع المصرية المستوفية لقواعد المنشأ تحصل على إعفاء جمركي عند دخولها المملكة بموجب شهادة المنشأ العربية المصدّقة (اتفاقية تيسير)؟\nنحرص في كل صفقة على مطابقة الرمز الجمركي (HS Code) ومستندات التصدير قبل شحن الحاوية.\nراسلنا الآن لمعرفة متطلبات سلعتك.", "status": "لم يُنشر"}, {"id": 3, "day": "الأسبوع 1 - الخميس", "platform": "تيك توك / ريلز", "pillar": "من قلب الميدان", "title": "فحص الرخام والجرانيت قبل التحميل من شق الثعبان", "caption": "الجودة لا تُترك للصدفة! لقطات من مراجعة السماكات والفرز والتغليف الخشبي التصديري للرخام المصري (جلالة، صني، سيلفيا، تريستا) قبل إغلاق الحاوية وتوجيهها لميناء جدة أو الدمام.\nاطلب عرض سعر لمشروعك الآن عبر رابط الواتساب في البايو.", "status": "لم يُنشر"}, {"id": 4, "day": "الأسبوع 2 - الأحد", "platform": "لينكدإن / إكس", "pillar": "المشكلة والحل", "title": "3 أخطاء تسبب رفض شحنات الغذاء في الموانئ السعودية", "caption": "1) عدم تسجيل المنشأة في SFDA.\n2) نقص أو خطأ في شهادة الصحة النباتية.\n3) عدم مطابقة بيانات شهادة المنشأ مع الفاتورة.\nفي «ميزان الإمداد» نراجع كافة البوابات الرقابية قبل أن تحوّل ريالاً واحداً.\nأرسل لنا أصنافك لتأمينها من مصانع ومزارع مصر المعتمدة.", "status": "لم يُنشر"}, {"id": 5, "day": "الأسبوع 2 - الثلاثاء", "platform": "إنستغرام / إكس", "pillar": "الفرص الموسمية", "title": "موسم الموالح والبطاطس والخضروات المجمدة (IQF)", "caption": "انطلقت الآن حجوزات الحاويات المبردة للموالح (برتقال، ليمون)، البطاطس، البصل، والخضروات المجمدة (IQF) من أكبر محطات الفرز والتعبئة في مصر إلى موانئ جدة وضبا والدمام.\nتواصل معنا لتثبيت أسعارك الموسمية (FOB / CIF).", "status": "لم يُنشر"}, {"id": 6, "day": "الأسبوع 2 - الخميس", "platform": "لينكدإن / إكس", "pillar": "توفير التكاليف والأنظمة", "title": "الفرق بين FOB و CIF ومتى تختار كل منهما؟", "caption": "FOB: أنت تتحكم في الشحن البحري/البري والتأمين من ميناء التصدير المصري.\nCIF: المورد يرتب الشحن والتأمين حتى ميناء الوصول السعودي.\nنساعدك في «ميزان الإمداد» على مقارنة الخيارين واختيار الأقل تكلفة والأكثر أماناً لشحنتك.", "status": "لم يُنشر"}, {"id": 7, "day": "الأسبوع 3 - الأحد", "platform": "تيك توك / ريلز", "pillar": "من قلب الميدان", "title": "أثاث دمياط الفاخر للمعارض والفنادق في السعودية", "caption": "من ورش ومصانع دمياط مباشرة إلى معارضكم في الرياض وجدة والدمام: غرف نوم، مجالس كلاسيكية ومودرن، وأبواب خشبية بتشطيب فاخر وتغليف تصديري محكم.\nتواصل معنا عبر الواتساب لطلب الكتالوجات وأسعار الجملة.", "status": "لم يُنشر"}, {"id": 8, "day": "الأسبوع 3 - الثلاثاء", "platform": "لينكدإن / إكس", "pillar": "المشكلة والحل", "title": "لماذا نستخدم اتفاقية NCNDA/IMFPA قبل كل صفقة؟", "caption": "العمل التجاري الناجح يُبنى على الوضوح وحفظ الحقوق.\nفي «ميزان الإمداد» نعتمد عقود وساطة واضحة، ونفصل المسار المالي تماماً (الدفع مباشرة من بنك المستورد إلى بنك المصدر) لتبقى علاقتنا مهنية وآمنة لكل الأطراف.", "status": "لم يُنشر"}, {"id": 9, "day": "الأسبوع 3 - الخميس", "platform": "إنستغرام / لينكدإن", "pillar": "الفرص الموسمية", "title": "توريد الملابس القطنية، اليونيفورم، ومفروشات الفنادق", "caption": "ارفع هوامش ربحك مع منتجات القطن المصري 100% من مصانع المحلة الكبرى والعاشر من رمضان: يونيفورم شركات، مناشف وأرواب فندقية، وملابس جاهزة بالجملة مع فحص عينات ما قبل الإنتاج.\nاطلب عرض سعر (RFQ) الآن.", "status": "لم يُنشر"}, {"id": 10, "day": "الأسبوع 4 - الأحد", "platform": "لينكدإن / إكس", "pillar": "توفير التكاليف والأنظمة", "title": "هل سلعتك تتطلب شهادة سابر (SABER)؟", "caption": "قبل استيراد أي منتجات كهربائية، إنارة LED، مواد تغليف، أو قطع غيار من مصر، تأكد من قدرة المصنع على إصدار شهادات المطابقة (PCoC / SCoC) عبر منصة سابر لتجنب الغرامات والأرضيات.\nننسق لك التحقق الفني المسبق قبل التعاقد.", "status": "لم يُنشر"}, {"id": 11, "day": "الأسبوع 4 - الثلاثاء", "platform": "تيك توك / ريلز", "pillar": "من قلب الميدان", "title": "تغليف وحاويات الأسمدة والمنظفات والأعشاب الطبية", "caption": "سواء كنت تستورد الأعشاب الطبية والعطرية (كركديه، نعناع، يانسون) أو عبوات التغليف البلاستيكية والكرتونية أو الأسمدة الزراعية؛ نتابع معك تقارير المختبر (COA) والتغليف حتى إغلاق الحاوية.\nراسلنا الآن عبر الواتساب.", "status": "لم يُنشر"}, {"id": 12, "day": "الأسبوع 4 - الخميس", "platform": "لينكدإن / إكس", "pillar": "دعوة مباشرة للتعاقد", "title": "هل تبحث عن مورد مصري موثوق بسعر المصنع؟", "caption": "في «ميزان الإمداد للوساطة التجارية» نختصر عليك عناء البحث ومخاطر التعامل المباشر غير الموثق:\n• ربط مباشر بأكبر المصانع المعتمدة.\n• فحص جودة ومراجعة مستندات SFDA / SABER.\n• دفع بنكي آمن (LC أو 30%/70%).\nأرسل لنا صنفك والكمية الآن عبر الواتساب.", "status": "لم يُنشر"}], "archive_files": ["00_دليل_الاستخدام_الشامل_اقرأني_2.txt", "01_مهمه_D-v8-النهائي_محدث_واتساب_2.xlsx", "02_اتفاقية_حماية_عمولة_وعدم_التفاف_ميزان_الإمداد_v3_2.docx", "03_نموذج_طلب_عرض_سعر_RFQ_ميزان_الإمداد_2.docx", "04_نموذج_فاتورة_مبدئية_PI_ميزان_الإمداد_v2.docx", "05_نموذج_تقرير_فحص_ما_قبل_الشحن_PSI_ميزان_الإمداد.docx", "06_حاسبة_تكلفة_الاستيراد_والشحن_v2_ميزان_الإمداد.xlsx", "07_حقيبة_الموردين_المصريين_ودورة_المستندات_الكاملة_v3_2.xlsx", "08_خطة_المحتوى_والإعلانات_30_يوما_ميزان_الإمداد_2.xlsx", "09_الملف_التعريفي_الرسمي_ميزان_الإمداد_2.docx", "10_عقد_بيع_وتوريد_دولي_SPA_ميزان_الإمداد_v2.docx", "11_دليل_الهوية_وسكريبت_الاتصال_لـ212_شركة_ميزان_الإمداد.docx", "12_محضر_استلام_وتسليم_بضاعة_نهائي_ميزان_الإمداد_v2.docx"]};
+const STORAGE_KEY = "mizan_control_hub_v2";
+let DB = loadDB();
+function loadDB() {
+  try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA); }
+  catch { return structuredClone(DEFAULT_DATA); }
+}
+function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); renderStats(); }
+function resetData() { if (confirm("إعادة ضبط جميع البيانات إلى النسخة الأصلية؟")) { DB = structuredClone(DEFAULT_DATA); saveDB(); renderAll(); } }
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mizan-control-hub-backup.json"; a.click();
+}
+function showTab(tab, el) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  ["wa","suppliers","deals","posts","files"].forEach(t => { document.getElementById("tab-"+t).style.display = (t === tab) ? "block" : "none"; });
+}
+function renderStats() {
+  document.getElementById("statsBar").innerHTML = `
+    <div class="stat"><div class="num">${DB.wa_companies.length}</div><div class="lbl">شركات الواتساب المستهدفة</div></div>
+    <div class="stat"><div class="num">${DB.suppliers.length}</div><div class="lbl">الموردون المصريون المعتمدون</div></div>
+    <div class="stat"><div class="num">${DB.deals.length}</div><div class="lbl">الصفقات المسجلة</div></div>
+    <div class="stat"><div class="num">${DB.posts.length}</div><div class="lbl">منشورات وحملات 30 يوماً</div></div>
+  `;
+}
+function cleanPhone(p) { let d = (p || "").replace(/[^0-9]/g, ""); if (d.startsWith("05")) d = "966" + d.slice(1); return d; }
+function sendWA(i) {
+  const item = DB.wa_companies[i];
+  const phone = cleanPhone(item.phone);
+  const text = encodeURIComponent(item.message || "");
+  item.status = "تم الإرسال"; saveDB(); renderWA();
+  window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+}
+function openWAModal(idx = -1) {
+  const item = idx >= 0 ? DB.wa_companies[idx] : {name:"",sector:"المواد الغذائية",city:"الرياض",phone:"",status:"جاهز للإرسال",cover:"",message:""};
+  document.getElementById("modalTitle").textContent = idx >= 0 ? "تعديل شركة ورسالة واتساب" : "إضافة شركة جديدة";
+  document.getElementById("modalBody").innerHTML = `
+    <label>اسم الشركة</label><input id="f_name" value="${item.name}">
+    <label>القطاع</label><input id="f_sector" value="${item.sector}">
+    <label>المدينة</label><input id="f_city" value="${item.city}">
+    <label>رقم الجوال</label><input id="f_phone" value="${item.phone}">
+    <label>الغلاف التعريفي</label><input id="f_cover" value="${item.cover}">
+    <label>رسالة الواتساب</label><textarea id="f_msg" rows="4">${item.message}</textarea>
+  `;
+  document.getElementById("modalSaveBtn").onclick = () => {
+    const rec = {
+      id: idx >= 0 ? DB.wa_companies[idx].id : Date.now(),
+      name: document.getElementById("f_name").value.trim(),
+      sector: document.getElementById("f_sector").value.trim(),
+      city: document.getElementById("f_city").value.trim(),
+      phone: document.getElementById("f_phone").value.trim(),
+      cover: document.getElementById("f_cover").value.trim(),
+      message: document.getElementById("f_msg").value.trim(),
+      status: item.status || "جاهز للإرسال"
+    };
+    if (idx >= 0) DB.wa_companies[idx] = rec; else DB.wa_companies.unshift(rec);
+    saveDB(); closeModal(); renderWA();
+  };
+  document.getElementById("modalBackdrop").style.display = "flex";
+}
+function deleteWA(i) { if (confirm("حذف السجل؟")) { DB.wa_companies.splice(i,1); saveDB(); renderWA(); } }
+function closeModal() { document.getElementById("modalBackdrop").style.display = "none"; }
+function renderWA() {
+  const q = (document.getElementById("waSearch")?.value || "").trim().toLowerCase();
+  const rows = DB.wa_companies.map((c,i) => ({c,i})).filter(({c}) => !q || [c.name,c.sector,c.city,c.phone].some(v => (v||"").toLowerCase().includes(q)));
+  document.getElementById("tab-wa").innerHTML = `
+    <div class="toolbar">
+      <input id="waSearch" type="text" placeholder="بحث باسم الشركة أو القطاع أو المدينة..." oninput="renderWA()" value="${q}">
+      <button class="btn-primary" onclick="openWAModal(-1)">+ إضافة شركة</button>
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>#</th><th>الشركة</th><th>القطاع / المدينة</th><th>الجوال</th><th>الغلاف</th><th>الرسالة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+      <tbody>${rows.map(({c,i}) => `
+        <tr>
+          <td>${i+1}</td><td><b>${c.name}</b></td>
+          <td>${c.sector}<br><span style="color:var(--muted)">${c.city}</span></td>
+          <td>${c.phone}</td>
+          <td style="max-width:170px;font-size:11px">${c.cover || "—"}</td>
+          <td style="max-width:260px;font-size:12px">${c.message || "—"}</td>
+          <td><span class="tag">${c.status || "جاهز"}</span></td>
+          <td style="white-space:nowrap">
+            <button class="btn-wa" onclick="sendWA(${i})">إرسال</button>
+            <button class="btn-soft" onclick="openWAModal(${i})">تعديل</button>
+            <button class="btn-danger" onclick="deleteWA(${i})">حذف</button>
+          </td>
+        </tr>`).join("")}</tbody>
+    </table></div>
+  `;
+}
+function renderSuppliers() {
+  document.getElementById("tab-suppliers").innerHTML = `<div class="card"><table><thead><tr><th>#</th><th>المصنع / الشركة</th><th>القطاع</th><th>المدينة</th><th>المنتجات</th><th>التحقق</th></tr></thead><tbody>${DB.suppliers.map((s,i) => `<tr><td>${i+1}</td><td><b>${s.name}</b></td><td>${s.sector}</td><td>${s.city}</td><td>${s.products}</td><td><span class="tag">${s.risk}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderDeals() {
+  document.getElementById("tab-deals").innerHTML = `<div class="card"><table><thead><tr><th>#</th><th>العميل</th><th>المورد</th><th>القطاع</th><th>القيمة</th><th>العمولة</th><th>الحالة</th></tr></thead><tbody>${DB.deals.map((d,i) => `<tr><td>${i+1}</td><td><b>${d.client}</b></td><td>${d.supplier}</td><td>${d.sector}</td><td>${d.amount}</td><td>${d.commission}</td><td><span class="tag">${d.status}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderPosts() {
+  document.getElementById("tab-posts").innerHTML = `<div class="card"><table><thead><tr><th>#</th><th>اليوم</th><th>المنصة</th><th>العنوان</th><th>النص</th><th>الحالة</th></tr></thead><tbody>${DB.posts.map((p,i) => `<tr><td>${i+1}</td><td>${p.day}</td><td>${p.platform}</td><td><b>${p.title}</b></td><td style="max-width:340px">${p.caption}</td><td><span class="tag">${p.status}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderFiles() {
+  document.getElementById("tab-files").innerHTML = `<div class="grid-files">${DB.archive_files.map((f,i) => `<div class="file-box">${i+1}. ${f}</div>`).join("")}</div>`;
+}
+function renderAll() { renderStats(); renderWA(); renderSuppliers(); renderDeals(); renderPosts(); renderFiles(); }
+renderAll();
+</script>
+</body>
+</html>
